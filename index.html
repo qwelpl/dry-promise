@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dry Promise</title><meta name="description" content="Replays rainfall insurance over real harvests to show the years farmers lost their crop and got nothing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="mark" href="#top">Dry Promise</a><nav><a href="#replay">Replay a place</a><a href="#better">What helps</a><a href="#proof">How it was tested</a></nav></header>
+<main id="top">
+<section class="hero"><h1>Your crop failed.<br>Would the insurance have paid?</h1>
+<p>Rainfall insurance pays when a season is dry, not when a harvest is lost. Dry Promise replays it over real maize harvests to find the years farmers lost their crop and got nothing.</p></section>
+
+<section class="rule" aria-label="Insurance rule">
+ <label><span>Pay out in the driest <output id="o-pay"></output> of seasons</span><input id="pay" type="range" min="5" max="50" step="5" value="20"></label>
+ <label><span>A bad harvest is a loss over <output id="o-drop"></output></span><input id="drop" type="range" min="15" max="50" step="5" value="25"></label>
+ <label><span>Weigh the harvest in the next driest <output id="o-check"></output></span><input id="check" type="range" min="0" max="50" step="5" value="0"></label>
+</section>
+<p class="headline" id="headline" aria-live="polite"></p>
+
+<section class="desk" id="replay">
+ <div class="mapside"><canvas id="map" role="img" aria-label="Map of maize districts coloured by the share of bad harvests that got nothing. Use the menus to pick a place."></canvas>
+  <div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div>
+ <div class="place"><div class="pick"><label>Country<select id="country"></select></label><label>Place<select id="place"></select></label></div>
+  <h2 id="p-name"></h2><p class="verdict" id="p-verdict" aria-live="polite"></p>
+  <div id="chart" role="img"></div><div class="key" id="key"></div>
+  <p class="money" id="p-money"></p>
+  <div class="try" id="try"></div>
+ </div>
+</section>
+
+<section class="better" id="better"><div><h2>Checking the harvest beats paying in more dry years</h2>
+ <p>There are two ways to miss fewer bad harvests. The insurer can pay out in more dry seasons. Or it can keep the rain rule and send someone to weigh the harvest in the next driest seasons, then pay only if the crop was lost.</p>
+ <p id="better-text"></p><p class="fine">The price here is the average payout per season for $100 of cover. Real policies also charge for running costs, and the cost of the visits isn't included. It assumes every check gets the answer right.</p></div>
+ <div id="curve" role="img" aria-label="Chart comparing missed harvests and price for the two approaches"></div></section>
+
+<section class="proof" id="proof"><h2>How it was tested</h2>
+ <div class="cols">
+ <div><h3>Does the result hold up?</h3><table><thead><tr><th>Test</th><th>Bad harvests missed</th><th>By luck</th></tr></thead><tbody id="sens"></tbody></table>
+ <p class="fine">"By luck" is what a policy would miss if it paid in the same number of seasons at random. If whole country years are resampled, the main result stays between 67% and 76%.</p></div>
+ <div><h3>Can AI pick a better rain rule?</h3><p>Not here. Two trained models used rain, soil moisture and heat from the start, middle and end of each season. On years they hadn't seen, they missed 66% and 67% of bad harvests. The plain rain rule missed 65% on the same years and paid out less often.</p>
+ <h3>Why not ask a chatbot?</h3><p>The answer isn't in the policy document. It comes from matching each harvest to the weather of that place and season, then replaying the rule thousands of times. Every number on this page is calculated from those records, and no chatbot writes any of it.</p></div>
+ <div><h3>What it can't tell you</h3><ul><li>These are example policies, not any company's real product.</li><li>Pests, floods, conflict and prices also ruin harvests. Rain insurance isn't meant to cover those, but the farmer still loses the crop.</li><li>Harvests are averages for a whole district, so they hide what happened on one farm.</li><li>The rain trigger and the normal harvest are set using all years in the record.</li><li>Past seasons don't promise future ones. This is for learning, not financial advice.</li></ul></div></div>
+ <p class="sources"><b>Sources.</b> Harvests and district borders come from <a href="https://github.com/HarvestStat/HarvestStat-Africa">HarvestStat Africa v1.2</a> (MIT). Weather comes from <a href="https://power.larc.nasa.gov/">NASA POWER</a> (CC BY 4.0). The outline of Africa comes from Natural Earth (public domain). The typeface is Archivo (Open Font License). Built with help from Claude, an AI assistant.</p></section>
+</main>
+<script src="engine.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>

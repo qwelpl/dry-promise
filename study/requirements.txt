@@ -1,0 +1,9 @@
+pandas
+numpy
+scipy
+xarray
+zarr
+s3fs
+geopandas
+shapely
+scikit-learn
